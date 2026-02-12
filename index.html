@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘 날씨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ 오늘 날씨</h1>
+            <p class="subtitle">실시간 날씨 정보를 확인하세요</p>
+        </header>
+
+        <div class="search-section">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="도시명을 입력하세요 (예: Seoul, Busan, New York)"
+                    autocomplete="off"
+                >
+                <button id="searchBtn">검색</button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>날씨 정보를 불러오는 중...</p>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+
+        <div id="weatherInfo" class="weather-info hidden">
+            <div class="location">
+                <h2 id="locationName"></h2>
+                <p id="locationCountry"></p>
+            </div>
+
+            <div class="current-weather">
+                <div class="temperature-section">
+                    <div class="icon-wrapper">
+                        <img id="weatherIcon" src="" alt="날씨 아이콘">
+                    </div>
+                    <div class="temp-main">
+                        <span id="temperature" class="temperature"></span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <p id="condition" class="condition"></p>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="label">체감온도</span>
+                        <span id="feelsLike" class="value"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">습도</span>
+                        <span id="humidity" class="value"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">풍속</span>
+                        <span id="windSpeed" class="value"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">기압</span>
+                        <span id="pressure" class="value"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">가시거리</span>
+                        <span id="visibility" class="value"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">UV 지수</span>
+                        <span id="uvIndex" class="value"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="additional-info">
+                <div class="info-card">
+                    <h3>🌅 일출/일몰</h3>
+                    <p>일출: <span id="sunrise"></span></p>
+                    <p>일몰: <span id="sunset"></span></p>
+                </div>
+                <div class="info-card">
+                    <h3>🕐 업데이트 시간</h3>
+                    <p id="lastUpdated"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
